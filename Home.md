@@ -86,4 +86,5 @@ deploy:
 第一步构建三个stage，然后去构建job，基础三个步骤执行，也可以配置多个job。
 
 这里因为我前面设置的shell所以job里面都用的shell命令
+官网文档参考：https://github.com/asdjiushiwo/git-lab-CI/wiki
 
