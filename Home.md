@@ -62,25 +62,30 @@ stages:
 - build
 - package
 - deploy
+# 构建 Job
 build:
   stage: build
   script:
   - echo "=============== 开始编译构建任务 ==============="
-  - /usr/local/..
+  - /usr/local/apache-maven-3.6.1/bin/mvn compile
 # 打包
 package:
   stage: package
   script:
   - echo "=============== 开始打包任务  ==============="
   - /usr/local/apache-maven-3.6.1/bin/mvn clean package
-  - mv /home/gitlab-runner/builds/../home/gitlab-runner/
+  - mv /home/gitlab-runner/builds/2d962209/0/backend/farm/target/farm-0.0.1-SNAPSHOT.jar  /home/gitlab-runner/
 # 发布
 deploy:
   stage: deploy
   script:
   - echo "=================  开始部署项目  ============="
   - echo "start deploy"
-
+  - sh /home/gitlab-runner/jar/shutdown.sh
+  - mv /home/gitlab-runner/jar/farm-0.0.1-SNAPSHOT.jar /home/gitlab-runner/jar/backup/farm-0.0.1-SNAPSHOT.jar-$(date +%F-%H:%M:%S)
+  - mv /home/gitlab-runner/farm-0.0.1-SNAPSHOT.jar /home/gitlab-runner/jar
+  - sh /home/gitlab-runner/jar/start.sh
+  - echo "Application is Running!"
 ```
 
 第一步构建三个stage，然后去构建job，基础三个步骤执行，也可以配置多个job。
